@@ -1,31 +1,6 @@
-// ============================================================
-// EXPERIENCE SECTION — Currently hidden (no entries yet)
-// ============================================================
-// To re-enable this section:
-//   1. Add your experience entries to src/data/portfolioData.js
-//      inside the `experience` array (see the structure below).
-//   2. Uncomment this entire file's export.
-//   3. Uncomment the <Experience /> line in src/App.jsx.
-//   4. Add { label: 'Experience', href: '#experience' } back
-//      to the navLinks array in src/data/portfolioData.js.
-//
-// Experience entry structure (for reference):
-// {
-//   id: 1,
-//   title: "Job Title",
-//   organization: "Company / Organization Name",
-//   duration: "Month Year – Month Year",
-//   location: "City, Country",
-//   description: "What you did and achieved in this role.",
-//   highlights: ["Key achievement 1", "Key achievement 2"],
-//   icon: "💼",
-// }
-// ============================================================
-
-/*
+import { usePortfolio } from '../data/PortfolioContext';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { experience } from '../data/portfolioData';
 import { FiBriefcase, FiCalendar, FiMapPin } from 'react-icons/fi';
 
 const fadeUp = {
@@ -48,7 +23,6 @@ function ExperienceCard({ item, index }) {
       animate={inView ? 'visible' : 'hidden'}
       className="relative flex gap-6 pb-12 last:pb-0"
     >
-      // Vertical line
       <div className="relative flex flex-col items-center">
         <div
           className="w-11 h-11 rounded-xl flex items-center justify-center text-xl flex-shrink-0 z-10"
@@ -62,7 +36,6 @@ function ExperienceCard({ item, index }) {
         />
       </div>
 
-      // Card
       <motion.div whileHover={{ y: -3 }} className="glass-card p-6 flex-1 mb-0">
         <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
           <div>
@@ -104,6 +77,8 @@ function ExperienceCard({ item, index }) {
 }
 
 export default function Experience() {
+  const { experience } = usePortfolio();
+
   const { ref, inView } = useInView({ threshold: 0.05, triggerOnce: true });
 
   return (
@@ -132,11 +107,4 @@ export default function Experience() {
       </div>
     </section>
   );
-}
-*/
-
-// Placeholder export so the file can be imported without errors
-// (remove this once you uncomment the component above)
-export default function Experience() {
-  return null;
 }

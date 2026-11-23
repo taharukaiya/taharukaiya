@@ -1,8 +1,7 @@
+import { usePortfolio } from '../data/PortfolioContext';
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { navLinks } from '../data/portfolioData';
 import { FiMenu, FiX } from 'react-icons/fi';
-import { personalInfo } from '../data/portfolioData';
 
 // Smooth scroll utility
 function scrollToSection(id) {
@@ -14,6 +13,8 @@ function scrollToSection(id) {
 }
 
 export default function Navbar() {
+  const { navLinks, personalInfo } = usePortfolio();
+
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('#home');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -110,8 +111,8 @@ export default function Navbar() {
           className="flex items-center flex-shrink-0"
         >
           <span className="font-black tracking-tight" style={{ fontSize: 'clamp(1rem, 3.5vw, 1.25rem)' }}>
-            <span className="text-white">Rukaiya </span>
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-violet-400">Taha</span>
+            <span className="text-white">{personalInfo.name.split(' ').slice(0, -1).join(' ')} </span>
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-violet-400">{personalInfo.name.split(' ').at(-1)}</span>
           </span>
         </motion.a>
 
@@ -164,12 +165,12 @@ export default function Navbar() {
             whileTap={{ scale: 0.95 }}
             className="hidden md:flex btn-primary text-sm py-2 px-4 xl:px-5"
           >
-            Hire Me ✨
+            {personalInfo.hireable ? 'Hire Me' : 'Contact'}
           </motion.a>
 
           <button
             onClick={() => setMenuOpen(prev => !prev)}
-            aria-label="Toggle menu"
+            aria-label="Toggle menu" aria-expanded={menuOpen}
             className="lg:hidden flex items-center justify-center w-10 h-10 rounded-lg text-slate-300 hover:text-white transition-colors"
             style={{ background: 'rgba(124,58,237,0.08)', border: '1px solid rgba(124,58,237,0.2)' }}
           >
@@ -229,7 +230,7 @@ export default function Navbar() {
                 href={`mailto:${personalInfo.email}`}
                 className="btn-primary text-sm py-3 mt-2 justify-center text-center"
               >
-                Hire Me ✨
+                {personalInfo.hireable ? 'Hire Me' : 'Contact'}
               </a>
             </div>
           </motion.div>

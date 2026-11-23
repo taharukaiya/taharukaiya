@@ -1,6 +1,6 @@
+import { usePortfolio } from '../data/PortfolioContext';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { achievements } from '../data/portfolioData';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -54,6 +54,8 @@ function AchievementCard({ item, index }) {
 }
 
 export default function Achievements() {
+  const { achievements } = usePortfolio();
+
   const { ref, inView } = useInView({ threshold: 0.05, triggerOnce: true });
 
   return (

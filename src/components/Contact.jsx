@@ -1,8 +1,8 @@
+import { usePortfolio } from '../data/PortfolioContext';
 import { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import emailjs from '@emailjs/browser';
-import { personalInfo } from '../data/portfolioData';
 import { FiMail, FiGithub, FiLinkedin, FiSend, FiMapPin, FiUser, FiMessageSquare } from 'react-icons/fi';
 import { FaFacebookF } from 'react-icons/fa';
 import toast, { Toaster } from 'react-hot-toast';
@@ -15,14 +15,15 @@ const fadeUp = {
   }),
 };
 
-const socials = [
-  { icon: <FiGithub size={20} />, href: personalInfo.github, label: 'GitHub', color: '#9333EA' },
-  { icon: <FiLinkedin size={20} />, href: personalInfo.linkedin, label: 'LinkedIn', color: '#0A66C2' },
-  { icon: <FaFacebookF size={18} />, href: personalInfo.facebook, label: 'Facebook', color: '#1877F2' },
-  { icon: <FiMail size={20} />, href: `mailto:${personalInfo.email}`, label: 'Email', color: '#EA4335' },
-];
-
 export default function Contact() {
+  const { personalInfo } = usePortfolio();
+  const socials = [
+    { icon: <FiGithub size={20} />, href: personalInfo.github, label: 'GitHub', color: '#9333EA' },
+    { icon: <FiLinkedin size={20} />, href: personalInfo.linkedin, label: 'LinkedIn', color: '#0A66C2' },
+    { icon: <FaFacebookF size={18} />, href: personalInfo.facebook, label: 'Facebook', color: '#1877F2' },
+    { icon: <FiMail size={20} />, href: `mailto:${personalInfo.email}`, label: 'Email', color: '#EA4335' },
+  ];
+
   const { ref, inView } = useInView({ threshold: 0.05, triggerOnce: true });
   const formRef = useRef(null);
 
@@ -53,18 +54,10 @@ export default function Contact() {
     const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
     const publicKey  = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
-    // Fallback: if env vars aren't configured yet, show setup instructions
-    if (!serviceId || serviceId === 'your_service_id') {
+    if (!serviceId || !templateId || !publicKey || serviceId === 'your_service_id') {
       setSending(false);
-      toast.error('EmailJS not configured yet. See console for instructions.', { duration: 6000 });
-      console.warn(
-        '%c⚠️ EmailJS Setup Required',
-        'color: orange; font-weight: bold; font-size: 14px',
-        '\n1. Go to https://www.emailjs.com and create a free account',
-        '\n2. Add an Email Service (Gmail recommended)',
-        '\n3. Create a Template with variables: {{from_name}}, {{from_email}}, {{subject}}, {{message}}',
-        '\n4. Copy your Service ID, Template ID, and Public Key into the .env file',
-      );
+      window.location.href = 'mailto:' + personalInfo.email + '?subject=' + encodeURIComponent(form.subject || 'Portfolio inquiry') + '&body=' + encodeURIComponent(form.message + '\n\n' + form.name + '\n' + form.email);
+      toast('Continue in your email app to send your message.');
       return;
     }
 
@@ -165,7 +158,7 @@ export default function Contact() {
               style={{ background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.2)' }}
             >
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse flex-shrink-0" />
-              <p className="text-emerald-400 text-sm font-medium">Available for opportunities</p>
+              <p className="text-emerald-400 text-sm font-medium">{personalInfo.hireable ? 'Available for opportunities' : 'Currently unavailable'}</p>
             </div>
           </motion.div>
 

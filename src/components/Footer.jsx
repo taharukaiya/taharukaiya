@@ -1,5 +1,5 @@
+import { usePortfolio } from '../data/PortfolioContext';
 import { motion } from 'framer-motion';
-import { personalInfo, navLinks } from '../data/portfolioData';
 import { FiGithub, FiLinkedin, FiMail, FiArrowUp, FiMapPin } from 'react-icons/fi';
 import { FaFacebookF } from 'react-icons/fa';
 
@@ -10,19 +10,20 @@ function scrollToSection(href) {
   window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 80, behavior: 'smooth' });
 }
 
-const socials = [
-  { icon: <FiGithub size={18} />,     href: personalInfo.github,                      label: 'GitHub' },
-  { icon: <FiLinkedin size={18} />,   href: personalInfo.linkedin,                    label: 'LinkedIn' },
-  { icon: <FaFacebookF size={16} />,  href: personalInfo.facebook,                    label: 'Facebook' },
-  { icon: <FiMail size={18} />,       href: `mailto:${personalInfo.email}`,           label: 'Email' },
-];
-
-// Only show a subset of nav links in footer to keep it clean
-const footerLinks = navLinks.filter(l =>
-  ['#about', '#skills', '#projects', '#education', '#contact'].includes(l.href)
-);
-
 export default function Footer() {
+  const { personalInfo, navLinks } = usePortfolio();
+  const socials = [
+    { icon: <FiGithub size={18} />,     href: personalInfo.github,                      label: 'GitHub' },
+    { icon: <FiLinkedin size={18} />,   href: personalInfo.linkedin,                    label: 'LinkedIn' },
+    { icon: <FaFacebookF size={16} />,  href: personalInfo.facebook,                    label: 'Facebook' },
+    { icon: <FiMail size={18} />,       href: `mailto:${personalInfo.email}`,           label: 'Email' },
+  ];
+
+  // Only show a subset of nav links in footer to keep it clean
+  const footerLinks = navLinks.filter(l =>
+    ['#about', '#skills', '#projects', '#education', '#contact'].includes(l.href)
+  );
+
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
   return (
@@ -45,11 +46,11 @@ export default function Footer() {
             {/* Col 1 — Brand + tagline */}
             <div>
               <p className="font-black text-2xl tracking-tight mb-2">
-                <span className="text-white">Rukaiya </span>
-                <span className="bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-violet-400">Taha</span>
+                <span className="text-white">{personalInfo.name.split(' ').slice(0, -1).join(' ')} </span>
+                <span className="bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-violet-400">{personalInfo.name.split(' ').at(-1)}</span>
               </p>
               <p className="text-slate-400 text-sm leading-relaxed mb-5">
-                Software Engineer & AI/ML Enthusiast crafting elegant digital experiences.
+                {personalInfo.subtitle}
               </p>
 
               {/* Location */}
@@ -102,7 +103,7 @@ export default function Footer() {
             <div>
               <h4 className="text-white font-semibold text-sm mb-4 tracking-wide uppercase">Get In Touch</h4>
               <p className="text-slate-400 text-sm leading-relaxed mb-5">
-                Available for freelance projects, research collaborations, and full-time opportunities.
+                {personalInfo.hireable ? "Available for projects and collaborations." : "Get in touch by email."}
               </p>
               <motion.a
                 href={`mailto:${personalInfo.email}`}
@@ -133,10 +134,10 @@ export default function Footer() {
           {/* ── Bottom bar ───────────────────────────── */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
             <p className="text-slate-600 text-xs">
-              &copy; {new Date().getFullYear()} Rukaiya Taha. All rights reserved.
+              &copy; {new Date().getFullYear()} {personalInfo.name}. All rights reserved.
             </p>
             <p className="text-slate-600 text-xs">
-              Designed &amp; Developed by Rukaiya Taha
+              Designed &amp; Developed by {personalInfo.name}
             </p>
             <motion.button
               onClick={scrollToTop}

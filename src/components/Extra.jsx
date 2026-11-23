@@ -1,6 +1,6 @@
+import { usePortfolio } from '../data/PortfolioContext';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { extracurricular, publications } from '../data/portfolioData';
 import { FiExternalLink } from 'react-icons/fi';
 
 const fadeUp = {
@@ -12,13 +12,15 @@ const fadeUp = {
 };
 
 export default function Extra() {
+  const { extracurricular, publications } = usePortfolio();
+
   const { ref, inView } = useInView({ threshold: 0.05, triggerOnce: true });
 
   return (
-    <section id="publications" className="relative py-28 px-6" ref={ref}>
+    <section id="community" className="relative py-28 px-6" ref={ref}>
       <div className="max-w-7xl mx-auto">
         {/* Extracurricular */}
-        <motion.div
+        {extracurricular.length > 0 && <><motion.div
           variants={fadeUp}
           initial="hidden"
           animate={inView ? 'visible' : 'hidden'}
@@ -67,9 +69,12 @@ export default function Extra() {
           ))}
         </div>
 
+        </>}
         {/* Publications */}
+        {publications.length > 0 && <>
         <motion.div
           variants={fadeUp}
+          id="publications"
           custom={4}
           initial="hidden"
           animate={inView ? 'visible' : 'hidden'}
@@ -107,6 +112,7 @@ export default function Extra() {
                     </h3>
                     {pub.link && pub.link !== '#' && (
                       <a
+                        aria-label={"Read " + pub.title}
                         href={pub.link}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -137,7 +143,7 @@ export default function Extra() {
               </div>
             </motion.div>
           ))}
-        </div>
+        </div></>}
       </div>
     </section>
   );

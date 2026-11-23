@@ -1,10 +1,9 @@
 import React from 'react'
-import ReactDOM from 'react-dom/client'
-import App from './App.jsx'
+import { createRoot } from 'react-dom/client'
 import './index.css'
 
-ReactDOM.createRoot(document.getElementById('root')).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
+const admin = /^\/admin\/?$/.test(location.pathname)
+const Page = React.lazy(() => admin ? import('./admin/Admin') : import('./App'))
+createRoot(document.getElementById('root')).render(
+  <React.StrictMode><React.Suspense fallback={<p className="p-6">Loading…</p>}><Page /></React.Suspense></React.StrictMode>
 )

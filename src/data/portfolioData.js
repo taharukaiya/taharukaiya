@@ -9,6 +9,7 @@ export const personalInfo = {
   github: "https://github.com/taharukaiya",
   facebook: "https://www.facebook.com/taharu2003",
   linkedin: "https://www.linkedin.com/in/rukaiya-taha-85b6361b4/",
+  resume: "/Rukaiya-Taha-Resume.pdf",
   hireable: true,
   bio: "Aspiring Software Engineer with hands-on experience in full-stack web development, AI/ML integration, and research. Skilled in React.js, Next.js, Node.js, Express.js, Django, PostgreSQL, Python, and REST APIs. Passionate about applying Machine Learning, Deep Learning, and emerging technologies like blockchain to solve real-world problems. Published researcher and Microsoft Learn Student Ambassador, eager to contribute to innovative engineering teams.",
   shortBio: "Building digital experiences that matter.",
@@ -305,3 +306,20 @@ export const navLinks = [
   { label: "Contact", href: "#contact" },
   // { label: "Experience", href: "#experience" }, // uncomment when work experience is added
 ];
+
+export const traits = [
+  { icon: '⚡', label: 'Fast Learner' },
+  { icon: '🎯', label: 'Detail Oriented' },
+  { icon: '🤝', label: 'Team Player' },
+  { icon: '💡', label: 'Creative Thinker' },
+  { icon: '🚀', label: 'Self Motivated' },
+  { icon: '🔍', label: 'Problem Solver' },
+];
+
+export const funFacts = [
+  { icon: '🌙', label: 'Night Owl Coder' },
+  { icon: '☕', label: 'Coffee-Powered' },
+  { icon: '🎵', label: 'Music While Coding' },
+  { icon: '📚', label: 'Always Learning' },
+];
+

@@ -1,6 +1,6 @@
+import { usePortfolio } from '../data/PortfolioContext';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { personalInfo } from '../data/portfolioData';
 import { FiMapPin, FiMail, FiGithub, FiCode } from 'react-icons/fi';
 
 const fadeUp = {
@@ -11,30 +11,15 @@ const fadeUp = {
   }),
 };
 
-const traits = [
-  { icon: '⚡', label: 'Fast Learner' },
-  { icon: '🎯', label: 'Detail Oriented' },
-  { icon: '🤝', label: 'Team Player' },
-  { icon: '💡', label: 'Creative Thinker' },
-  { icon: '🚀', label: 'Self Motivated' },
-  { icon: '🔍', label: 'Problem Solver' },
-];
-
-const funFacts = [
-  { icon: '🌙', label: 'Night Owl Coder' },
-  { icon: '☕', label: 'Coffee-Powered' },
-  { icon: '🎵', label: 'Music While Coding' },
-  { icon: '📚', label: 'Always Learning' },
-];
-
-const contactInfo = [
-  { icon: <FiMapPin size={15} />, text: personalInfo.location, color: 'text-pink-400' },
-  { icon: <FiMail size={15} />, text: personalInfo.email, color: 'text-blue-400' },
-  { icon: <FiGithub size={15} />, text: 'github.com/taharukaiya', color: 'text-purple-400' },
-  { icon: <FiCode size={15} />, text: 'Open to new opportunities', color: 'text-emerald-400' },
-];
-
 export default function About() {
+  const { personalInfo, traits, funFacts, skills, publications } = usePortfolio();
+  const contactInfo = [
+    { icon: <FiMapPin size={15} />, text: personalInfo.location, color: 'text-pink-400' },
+    { icon: <FiMail size={15} />, text: personalInfo.email, color: 'text-blue-400' },
+    { icon: <FiGithub size={15} />, text: personalInfo.github.replace(/^https?:\/\//, ''), color: 'text-purple-400' },
+    { icon: <FiCode size={15} />, text: personalInfo.hireable ? 'Open to new opportunities' : 'Currently unavailable', color: 'text-emerald-400' },
+  ];
+
   const { ref, inView } = useInView({ threshold: 0.05, triggerOnce: true });
 
   return (
@@ -121,42 +106,12 @@ export default function About() {
 
               <div className="overflow-x-auto">
                 <pre className="font-mono text-xs sm:text-sm leading-loose whitespace-pre">
-                  <span className="text-purple-400">const</span>
-                  <span className="text-white"> rukaiya </span>
-                  <span className="text-purple-400">= </span>
-                  <span className="text-yellow-300">{'{'}</span>
-                  {'\n'}
-                  {'  '}
-                  <span className="text-blue-300">frontend</span>
-                  <span className="text-white">: </span>
-                  <span className="text-emerald-300">['React', 'Next.js', 'Tailwind']</span>
-                  <span className="text-white">,</span>
-                  {'\n'}
-                  {'  '}
-                  <span className="text-blue-300">backend</span>
-                  <span className="text-white">: </span>
-                  <span className="text-emerald-300">['Node.js', 'Django', 'PostgreSQL']</span>
-                  <span className="text-white">,</span>
-                  {'\n'}
-                  {'  '}
-                  <span className="text-blue-300">aiml</span>
-                  <span className="text-white">: </span>
-                  <span className="text-emerald-300">['ML', 'Deep Learning', 'AI Integration']</span>
-                  <span className="text-white">,</span>
-                  {'\n'}
-                  {'  '}
-                  <span className="text-blue-300">research</span>
-                  <span className="text-white">: </span>
-                  <span className="text-emerald-300">['IEEE', 'Wiley', '3 Papers']</span>
-                  <span className="text-white">,</span>
-                  {'\n'}
-                  {'  '}
-                  <span className="text-blue-300">hireable</span>
-                  <span className="text-white">: </span>
-                  <span className="text-orange-300">true</span>
-                  {'\n'}
-                  <span className="text-yellow-300">{'}'}</span>
-                  <span className="text-white">;</span>
+                  {JSON.stringify({
+                    frontend: skills.frontend.map(skill => skill.name),
+                    backend: skills.backend.map(skill => skill.name),
+                    researchPapers: publications.length,
+                    hireable: personalInfo.hireable,
+                  }, null, 2)}
                 </pre>
               </div>
 

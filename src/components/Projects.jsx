@@ -1,10 +1,10 @@
+import { usePortfolio } from '../data/PortfolioContext';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { projects } from '../data/portfolioData';
 import { FiGithub, FiExternalLink, FiStar } from 'react-icons/fi';
 
-const categories = ['All', 'Full-Stack', 'Blockchain', 'AI / EdTech', 'Web App', 'E-Commerce'];
+
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -49,7 +49,7 @@ function ProjectCard({ project, index }) {
               </span>
             </div>
           </div>
-          {project.stars && (
+          {project.stars > 0 && (
             <div className="flex items-center gap-1 text-yellow-400 text-sm">
               <FiStar size={14} className="fill-yellow-400" />
               <span>{project.stars}</span>
@@ -77,7 +77,7 @@ function ProjectCard({ project, index }) {
 
         {/* Links */}
         <div className="flex gap-3 pt-4 border-t" style={{ borderColor: 'rgba(124, 58, 237, 0.1)' }}>
-          <motion.a
+          {project.github && <motion.a
             href={project.github}
             target="_blank"
             rel="noopener noreferrer"
@@ -86,7 +86,7 @@ function ProjectCard({ project, index }) {
             className="flex items-center gap-2 text-sm text-slate-400 hover:text-purple-400 transition-colors px-4 py-2 rounded-lg hover:bg-purple-500/10"
           >
             <FiGithub size={15} /> Code
-          </motion.a>
+          </motion.a>}
           {project.live && (
             <motion.a
               href={project.live}
@@ -107,9 +107,12 @@ function ProjectCard({ project, index }) {
 }
 
 export default function Projects() {
+  const { projects, personalInfo } = usePortfolio();
+
   const [activeFilter, setActiveFilter] = useState('All');
   const { ref, inView } = useInView({ threshold: 0.05, triggerOnce: true });
 
+  const categories = ['All', ...new Set(projects.map(project => project.category).filter(Boolean))];
   const filtered = activeFilter === 'All'
     ? projects
     : projects.filter(p => p.category === activeFilter);
@@ -193,7 +196,7 @@ export default function Projects() {
             Want to see more? Check out all my repositories on GitHub.
           </p>
           <motion.a
-            href="https://github.com/taharukaiya"
+            href={personalInfo.github}
             target="_blank"
             rel="noopener noreferrer"
             whileHover={{ scale: 1.05 }}

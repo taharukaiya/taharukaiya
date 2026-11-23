@@ -1,7 +1,7 @@
+import { usePortfolio } from '../data/PortfolioContext';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { skills } from '../data/portfolioData';
 
 const categories = ['All', 'Frontend', 'Backend', 'AI / ML', 'Tools'];
 
@@ -46,6 +46,8 @@ function SkillBar({ name, level, icon, index }) {
 }
 
 export default function Skills() {
+  const { skills } = usePortfolio();
+
   const [active, setActive] = useState('All');
   const { ref, inView } = useInView({ threshold: 0.05, triggerOnce: true });
 
@@ -134,12 +136,7 @@ export default function Skills() {
         >
           <h4 className="text-slate-400 font-mono text-sm mb-6">// Other technologies I know</h4>
           <div className="flex flex-wrap justify-center gap-3 max-w-3xl mx-auto">
-            {[
-              'Blockchain', 'Solidity', 'Web3.js', 'Smart Contracts', 'Azure AI',
-              'Azure Document Intelligence', 'JWT', 'REST APIs', 'GraphQL',
-              'Git', 'GitHub Actions', 'Vercel', 'Netlify', 'Agile/Scrum',
-              'Figma', 'Postman', 'Chrome DevTools', 'Linux',
-            ].map((tag, i) => (
+            {skills.other.map((tag, i) => (
               <motion.span
                 key={tag}
                 initial={{ opacity: 0, scale: 0.8 }}

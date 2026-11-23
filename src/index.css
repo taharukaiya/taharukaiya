@@ -315,3 +315,10 @@
 .form-input::placeholder {
   color: #475569;
 }
+
+.skip-link { position: fixed; top: .5rem; left: .5rem; z-index: 100; padding: .7rem 1rem; background: #211735; color: white; transform: translateY(-150%); }
+.skip-link:focus { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .orb, .animate-pulse { animation: none !important; }
+}

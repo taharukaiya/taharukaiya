@@ -140,3 +140,21 @@ const rukaiya = {
 *"Code is not just syntax — it's a solution waiting to happen."* 💡
 
 </div>
+
+## Portfolio editor
+
+Run these commands from the project directory with Node.js 20 or newer.
+
+```sh
+npm install
+npm run admin:setup
+npm run dev
+```
+
+Save the generated password when setup displays it. Open the development URL printed by Vite and visit `/admin`. Choose a section, edit its fields, and select **Publish changes**. Add or remove entries before publishing. Opening the portfolio in another tab shows the last published version.
+
+### Production
+
+Run `npm run build` and `npm start` on a single Node server behind HTTPS. Set `NODE_ENV=production` and optionally `PORT` (default 3000). Configure a persistent directory using `PORTFOLIO_DATA_DIR`, outside the public or build directories. Run setup with the same directory on the host, or supply a strong `ADMIN_PASSWORD` using the host's secret settings. Static-only hosting can display the bundled portfolio but requires a Node backend for the editor.
+
+Back up the data directory (default `.portfolio-private`). It contains published content and the generated login verifier. To recover access, set a new `ADMIN_PASSWORD` and restart the server. Sessions expire after eight hours and on restart.

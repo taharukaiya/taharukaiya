@@ -1,6 +1,6 @@
+import { usePortfolio } from '../data/PortfolioContext';
 import { motion } from 'framer-motion';
 import { TypeAnimation } from 'react-type-animation';
-import { personalInfo, stats } from '../data/portfolioData';
 import { FiGithub, FiLinkedin, FiDownload, FiArrowDown } from 'react-icons/fi';
 import { FaFacebookF } from 'react-icons/fa';
 import CountUp from 'react-countup';
@@ -22,6 +22,8 @@ function scrollToId(id) {
 }
 
 export default function Hero() {
+  const { personalInfo, stats } = usePortfolio();
+
   const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true });
 
   return (
@@ -71,7 +73,7 @@ export default function Hero() {
           }}
         >
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse flex-shrink-0" />
-          Available for opportunities
+          {personalInfo.hireable ? 'Available for opportunities' : 'Currently unavailable'}
         </motion.div>
 
         {/* Name */}
@@ -82,8 +84,8 @@ export default function Hero() {
           className="font-black leading-none mb-4"
           style={{ fontSize: 'clamp(2.6rem, 9vw, 6rem)' }}
         >
-          <span className="text-white">Rukaiya </span>
-          <span className="glow-text">Taha</span>
+          <span className="text-white">{personalInfo.name.split(' ').slice(0, -1).join(' ')} </span>
+          <span className="glow-text">{personalInfo.name.split(' ').at(-1)}</span>
         </motion.h1>
 
         {/* Typewriter row */}
@@ -96,13 +98,7 @@ export default function Hero() {
         >
           <span className="text-slate-400">I&apos;m a</span>
           <TypeAnimation
-            sequence={[
-              'Software Engineer', 2000,
-              'Full-Stack Developer', 2000,
-              'Problem Solver', 2000,
-              'React Developer', 2000,
-              'Open Source Fan', 2000,
-            ]}
+            sequence={(personalInfo.taglines.length ? personalInfo.taglines : [personalInfo.title]).flatMap(line => [line, 2000])}
             wrapper="span"
             speed={50}
             repeat={Infinity}
@@ -123,7 +119,7 @@ export default function Hero() {
           className="text-sm sm:text-base lg:text-lg text-slate-400 mb-8 sm:mb-10 max-w-xl sm:max-w-2xl leading-relaxed"
         >
           {personalInfo.shortBio} · Based in{' '}
-          <span className="text-purple-400 font-semibold">Dhaka, Bangladesh</span>
+          <span className="text-purple-400 font-semibold">{personalInfo.location}</span>
         </motion.p>
 
         {/* CTA Buttons */}
@@ -133,15 +129,15 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.55 }}
           className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 justify-center w-full sm:w-auto mb-10"
         >
-          <motion.a
-            href="/Rukaiya-Taha-Resume.pdf"
+          {personalInfo.resume && <motion.a
+            href={personalInfo.resume}
             download
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
             className="btn-primary text-sm sm:text-base justify-center"
           >
             <FiDownload /> Download Resume
-          </motion.a>
+          </motion.a>}
         </motion.div>
 
         {/* Social links */}

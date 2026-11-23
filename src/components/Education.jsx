@@ -1,6 +1,6 @@
+import { usePortfolio } from '../data/PortfolioContext';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { education } from '../data/portfolioData';
 import { FiCalendar, FiMapPin, FiAward } from 'react-icons/fi';
 
 const fadeUp = {
@@ -120,6 +120,8 @@ function EducationCard({ item, index }) {
 }
 
 export default function Education() {
+  const { education } = usePortfolio();
+
   const { ref, inView } = useInView({ threshold: 0.05, triggerOnce: true });
 
   return (
