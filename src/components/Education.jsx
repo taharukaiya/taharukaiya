@@ -11,7 +11,7 @@ const fadeUp = {
   }),
 };
 
-function EducationCard({ item, index }) {
+function EducationCard({ item, index, isLast }) {
   const { ref, inView } = useInView({ threshold: 0.15, triggerOnce: true });
 
   return (
@@ -38,7 +38,7 @@ function EducationCard({ item, index }) {
         </motion.div>
 
         {/* Connector line to next card (hidden on last item) */}
-        {index < education.length - 1 && (
+        {!isLast && (
           <div
             className="flex-1 w-px mt-3"
             style={{
@@ -147,7 +147,7 @@ export default function Education() {
         {/* ── Timeline cards ── */}
         <div>
           {education.map((item, i) => (
-            <EducationCard key={item.id} item={item} index={i} />
+            <EducationCard key={item.id} item={item} index={i} isLast={i === education.length - 1} />
           ))}
         </div>
 
